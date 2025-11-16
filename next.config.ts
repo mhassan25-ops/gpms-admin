@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export", // VERY IMPORTANT for Capacitor
+  // You can add other settings if needed
 };
 
 export default nextConfig;

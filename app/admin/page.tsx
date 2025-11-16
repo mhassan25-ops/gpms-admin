@@ -13,6 +13,38 @@ import {
 } from "../../backend/admin";
 import useAuthCheck from "@/lib/useAuthCheck";
 
+import { PushNotifications } from '@capacitor/push-notifications';
+
+PushNotifications.requestPermissions().then(result => {
+  if (result.receive === 'granted') {
+    PushNotifications.register();
+  } else {
+    console.warn('Push permission not granted');
+  }
+});
+
+
+PushNotifications.addListener('registration', token => {
+  console.log('FCM Device Token:', token.value);
+  // You can send this token to your backend to send targeted notifications
+});
+
+
+PushNotifications.addListener('pushNotificationReceived', notification => {
+  console.log('Push received:', notification);
+  // You can display it in your app UI here
+});
+;
+PushNotifications.addListener('pushNotificationActionPerformed', notification => {
+  console.log('Push action performed', notification);
+  // Navigate or perform an action when user taps the notification
+});
+PushNotifications.addListener('registration', token => {
+  console.log('FCM Device Token:', token.value);
+});
+
+
+
 // Simple status/toast component -----------------------
 function Message({ type, text }: { type: "error" | "success" | "info"; text: string | null }) {
   if (!text) return null;
